@@ -20,28 +20,24 @@ function activate(context) {
 	let disposable = vscode.commands.registerCommand('spk-bitbucket-open.open', function () {
 		// The code you place here will be executed every time your command is executed
 
-		// Display a message box to the user
-		vscode.window.showInformationMessage('Hello World from spk-bitbucket-open!');
 		const activeEditor = vscode.window.activeTextEditor;
 		if (activeEditor != null) {
-			console.log('We have an active editor');
-			vscode.window.showInformationMessage('we have an active editor');
 			const gitExtension = vscode.extensions.getExtension('vscode.git').exports;
 			const api = gitExtension.getAPI(1);
+			console.debug(api);
 
 			const repo = api.repositories[0];
-			console.log(repo);
-			vscode.window.showInformationMessage(repo);
-			// const head = repo.state.HEAD;
+			console.debug(repo);
+			const remoteUrl = repo.state.remotes[0].fetchUrl;
+			console.debug('Remote URL: ' + remoteUrl);
 
-			// Get the branch and commit
-			// const {commit,name: branch} = head;
-
-
-
+			let branch = repo.state.HEAD.name;
+			let relativefileName = vscode.workspace.asRelativePath(activeEditor.document.fileName);
+			let vcsUrl = "https://" + remoteUrl.replace(/^.*@(.*):(.*).git/, "$1/$2") + '/-/blob/' + branch + '/' + relativefileName;
+			console.debug('Branch: ' + branch + '\n' + 'VCS URL: ' + vcsUrl);
 			let lineno = activeEditor.selection.active.line + 1;
-			let url = 'https://gitlab.com/olavk/minecraftctl/-/blob/master/bin/mcs.sh#L' + lineno;
-			vscode.env.openExternal(vscode.Uri.parse(url));
+			let vcsUrlWithLineno = vcsUrl + '#L' + lineno;
+			vscode.env.openExternal(vscode.Uri.parse(vcsUrlWithLineno));
 		} else {
 			vscode.window.showInformationMessage('No active editor');
 		}
