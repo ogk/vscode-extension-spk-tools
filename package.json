@@ -1,7 +1,8 @@
 {
   "name": "spk-bitbucket-open",
   "displayName": "spk-bitbucket-open",
-  "description": "SPK-spesifikk extension for å åpne Bitbucket i browseren på linjen du står på",
+  "description": "SPK-spesifikk extension for å åpne eller kopiere Bitbucket-URL for linjen du står på",
+  "publisher": "ogk",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.54.0"
@@ -10,14 +11,19 @@
     "Other"
   ],
   "activationEvents": [
-    "onCommand:spk-bitbucket-open.open"
+    "onCommand:spk-bitbucket.open",
+    "onCommand:spk-bitbucket.copy"
   ],
   "main": "./extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "spk-bitbucket-open.open",
-        "title": "Open line in SPK Bitbucket"
+        "command": "spk-bitbucket.open",
+        "title": "Open current line in SPK Bitbucket"
+      },
+      {
+        "command": "spk-bitbucket.copy",
+        "title": "Copy SPK Bitbucket-URL to clipboard"
       }
     ]
   },

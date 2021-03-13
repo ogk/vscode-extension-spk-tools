@@ -9,45 +9,58 @@ const vscode = require('vscode');
  * @param {vscode.ExtensionContext} context
  */
 function activate(context) {
-
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "spk-bitbucket-open" is now active!');
-
 	// The command has been defined in the package.json file
 	// Now provide the implementation of the command with  registerCommand
 	// The commandId parameter must match the command field in package.json
-	let disposable = vscode.commands.registerCommand('spk-bitbucket-open.open', function () {
-		// The code you place here will be executed every time your command is executed
-
-		const activeEditor = vscode.window.activeTextEditor;
-		if (activeEditor != null) {
-			const gitExtension = vscode.extensions.getExtension('vscode.git').exports;
-			const api = gitExtension.getAPI(1);
-			console.debug(api);
-
-			const repo = api.repositories[0];
-			console.debug(repo);
-			const remoteUrl = repo.state.remotes[0].fetchUrl;
-			console.debug('Remote URL: ' + remoteUrl);
-
-			let branch = repo.state.HEAD.name;
-			let relativefileName = vscode.workspace.asRelativePath(activeEditor.document.fileName);
-			let vcsUrl = "https://" + remoteUrl.replace(/^.*@(.*):(.*).git/, "$1/$2") + '/-/blob/' + branch + '/' + relativefileName;
-			console.debug('Branch: ' + branch + '\n' + 'VCS URL: ' + vcsUrl);
-			let lineno = activeEditor.selection.active.line + 1;
-			let vcsUrlWithLineno = vcsUrl + '#L' + lineno;
-			vscode.env.openExternal(vscode.Uri.parse(vcsUrlWithLineno));
-		} else {
-			vscode.window.showInformationMessage('No active editor');
-		}
+	let openUrl = vscode.commands.registerCommand('spk-bitbucket.open', function () {
+		let url = getVcsUrlOfCurrentFile();
+		vscode.env.openExternal(vscode.Uri.parse(url));
 	});
 
-	context.subscriptions.push(disposable);
+	let copyUrl = vscode.commands.registerCommand('spk-bitbucket.copy', function () {
+		let url = getVcsUrlOfCurrentFile();
+		vscode.env.clipboard.writeText(url);
+	});
+
+	context.subscriptions.push(openUrl);
+	context.subscriptions.push(copyUrl);
 }
 
 // this method is called when your extension is deactivated
 function deactivate() {}
+
+// Helper function for getting URL of current line in file
+function getVcsUrlOfCurrentFile() {
+	const activeEditor = vscode.window.activeTextEditor;
+	if (activeEditor == null) {
+		vscode.window.showInformationMessage('No active editor');
+		return null;
+	}
+	const gitExtension = vscode.extensions.getExtension('vscode.git').exports;
+	const api = gitExtension.getAPI(1);
+	console.debug(api);
+
+	const repo = api.repositories[0];
+	if (repo == null) {
+		vscode.window.showInformationMessage('No git repo');
+		return null;
+	}
+	console.debug(repo);
+	const remoteUrl = repo.state.remotes[0].fetchUrl;
+	if (repo == null) {
+		vscode.window.showInformationMessage('No remote URL found');
+		return null;
+	}
+	console.debug('Remote URL: ' + remoteUrl);
+
+	let branch = repo.state.HEAD.name;
+	let relativefileName = vscode.workspace.asRelativePath(activeEditor.document.fileName);
+	let vcsUrl = 'https://' + remoteUrl.replace(/^.*@(.*):(.*).git/, "$1/$2") + '/-/blob/' + branch + '/' + relativefileName;
+	console.debug('Branch: ' + branch + '\n' + 'VCS URL: ' + vcsUrl);
+	let lineno = activeEditor.selection.active.line + 1;
+	let vcsUrlWithLineno = vcsUrl + '#L' + lineno;
+	return vcsUrlWithLineno;
+}
 
 module.exports = {
 	activate,
