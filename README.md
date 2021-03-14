@@ -18,7 +18,9 @@ They should be pretty self explanatory.
 
 ### Settings
 
-None so far
+None so far.
+
+If you want a keyboard shortcut, you can configure one yourself.
 
 ## Installation
 
