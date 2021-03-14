@@ -53,13 +53,17 @@ function getVcsUrlOfCurrentFile() {
 	}
 	console.debug('Remote URL: ' + remoteUrl);
 
+	let reponameWithEnding = remoteUrl.split('/').reverse()[0];
+	let reponame = reponameWithEnding.substring(0, reponameWithEnding.lastIndexOf('.'));
+	let projectname = remoteUrl.split('/').reverse()[1];
+	console.debug('Project name: ' + projectname + '\n' + 'Repo name: ' + reponame);
 	let branch = repo.state.HEAD.name;
 	let relativefileName = vscode.workspace.asRelativePath(activeEditor.document.fileName);
-	let vcsUrl = 'https://' + remoteUrl.replace(/^.*@(.*):(.*).git/, "$1/$2") + '/-/blob/' + branch + '/' + relativefileName;
-	console.debug('Branch: ' + branch + '\n' + 'VCS URL: ' + vcsUrl);
 	let lineno = activeEditor.selection.active.line + 1;
-	let vcsUrlWithLineno = vcsUrl + '#L' + lineno;
-	return vcsUrlWithLineno;
+
+	let vcsUrl = 'http://git.spk.no/projects/' + projectname + '/repos/' + reponame + '/browse/' + relativefileName + '?at=' + branch + '#' + lineno;
+	console.debug('Branch: ' + branch + '\n' + 'VCS URL: ' + vcsUrl);
+	return vcsUrl;
 }
 
 module.exports = {

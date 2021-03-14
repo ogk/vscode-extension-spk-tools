@@ -3,7 +3,7 @@
   "displayName": "spk-bitbucket-open",
   "description": "SPK-spesifikk extension for å åpne eller kopiere Bitbucket-URL for linjen du står på",
   "publisher": "ogk",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
     "vscode": "^1.54.0"
   },

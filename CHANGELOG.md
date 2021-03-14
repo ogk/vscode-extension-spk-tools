@@ -4,6 +4,13 @@ All notable changes to the "spk-bitbucket-open" extension will be documented in 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
-## [Unreleased]
+## [0.0.2]
 
-- Initial release
+### Changed
+
+- Hardkodet mot SPKs Bitbucket
+- Tar med lokal branch i URL. Vil feile dersom branchen ikke finnes remote
+
+## [0.0.1]
+
+- Initial release. Fungerer mot Gitlab
