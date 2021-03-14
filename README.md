@@ -1,33 +1,54 @@
-# spk-bitbucket README
+# spk-bitbucket-open README
 
-Enkel utvidelse til Visual Studio Code som tilbyt to kommandoer for å kopiere URL'en til gjeldende linje i gjeldende fil på Bitbucket-installasjon,
-eller å åpne den direkte i nettleseren.
+Simple extension for Visual Studio Code offering two commands for copying or opening the
+URL of the current line in current file of current local branch in SPK's Bitbucket server.
 
-Nyttig for å dele kodereferanse med andre.
+Useful for sharing reference to code with others.
 
-## Features
+## Usage
 
-Følgende kommandoer blir tilgjengelige i command palette (CTRL-SHIFT-p):
+### Features
+
+The following commands will be available in the command palette (CTRL-SHIFT-p):
 
 * "Copy SPK Bitbucket-URL to clipboard"
 * "Open current line in SPK Bitbucket"
 
-Tror de skal være ganske selvforklarende.
+They should be pretty self explanatory.
 
-## Requirements
+### Settings
 
-Ingen kjente, annet enn en nyere versjon av VSCode.
+None so far
 
-## Innstillinger
+## Installation
 
-Ingen
+### Requirements
 
-## Kjente feil og svakheter
+Nothing special. Only tested on a newer (2021) version of VSCode.
 
-Ingen
+### Download/install
+
+`wget http://yum.spk.no/pub/install/vscode/extensions/spk-bitbucket-open-0.0.2.vsix`
+
+Installing, either after downloading or building locally:
+`code --install-extension ./spk-bitbucket-open-0.0.2.vsix`
+
+## Development
+
+`npm install -g yo generator-code` for boilerplate (Maybe not needed after initial commit? Is `npm install` sufficient?)
+
+`npm install -g vcse` for packaging extension
+
+"Run extension" under debugging for starting another VScode window were you can run it, see the log etc.
+
+`vsce package` for creating the vsix file. Remember to update:
+* package.json with version
+* CHANGELOG.md
+
+## Known issues
+
+* If you are on a local branch that does not exist on the remote, the URL will not work properly (but can easily be corrected manually).
 
 ## Release Notes
 
-### 0.0.1
-
-Første utgave. Ingen konfigurasjon, kun testet  hjemme mot Gitlab
+See CHANGELOG.md
