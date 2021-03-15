@@ -24,7 +24,7 @@
       },
       {
         "command": "spk-tools.bitbucket-copy",
-        "title": "SPK: Copy Bitbucket-URL to clipboard"
+        "title": "SPK: Copy Bitbucket URL to clipboard"
       },
       {
         "command": "spk-tools.fiskeoye-open",
