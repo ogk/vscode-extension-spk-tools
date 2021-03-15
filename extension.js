@@ -12,21 +12,30 @@ function activate(context) {
 	// The command has been defined in the package.json file
 	// Now provide the implementation of the command with  registerCommand
 	// The commandId parameter must match the command field in package.json
-	let openUrl = vscode.commands.registerCommand('spk-bitbucket.open', function () {
+	let openBitbucketUrl = vscode.commands.registerCommand('spk-tools.bitbucket-open', function () {
 		let url = getVcsUrlOfCurrentFile();
 		vscode.env.openExternal(vscode.Uri.parse(url));
 	});
 
-	let copyUrl = vscode.commands.registerCommand('spk-bitbucket.copy', function () {
+	let copyBitbucketUrl = vscode.commands.registerCommand('spk-tools.bitbucket-copy', function () {
 		let url = getVcsUrlOfCurrentFile();
 		vscode.env.clipboard.writeText(url);
 	});
 
-	context.subscriptions.push(openUrl);
-	context.subscriptions.push(copyUrl);
+	let openFiskeoye = vscode.commands.registerCommand('spk-tools.fiskeoye-open', function () {
+		let editor = vscode.window.activeTextEditor;
+		let selection = editor.selection;
+		console.debug(selection);
+		let text = editor.document.getText(selection);
+		vscode.env.openExternal(vscode.Uri.parse('http://fiskeoye.spk.no/index.php?searchstring=' + text));
+	});
+
+	context.subscriptions.push(openBitbucketUrl);
+	context.subscriptions.push(copyBitbucketUrl);
+	context.subscriptions.push(openFiskeoye);
 }
 
-// this method is called when your extension is deactivated
+// This method is called when the extension is deactivated
 function deactivate() {}
 
 // Helper function for getting URL of current line in file

@@ -1,9 +1,9 @@
 {
-  "name": "spk-bitbucket-open",
-  "displayName": "spk-bitbucket-open",
-  "description": "SPK-spesifikk extension for å åpne eller kopiere Bitbucket-URL for linjen du står på",
+  "name": "spk-tools",
+  "displayName": "spk-tools",
+  "description": "VSCode extension med diverse SPK-spesifikke funksjoner",
   "publisher": "ogk",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.54.0"
   },
@@ -11,19 +11,24 @@
     "Other"
   ],
   "activationEvents": [
-    "onCommand:spk-bitbucket.open",
-    "onCommand:spk-bitbucket.copy"
+    "onCommand:spk-tools.bitbucket-open",
+    "onCommand:spk-tools.bitbucket-copy",
+    "onCommand:spk-tools.fiskeoye-open"
   ],
   "main": "./extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "spk-bitbucket.open",
-        "title": "Open current line in SPK Bitbucket"
+        "command": "spk-tools.bitbucket-open",
+        "title": "SPK: Open current line in Bitbucket"
       },
       {
-        "command": "spk-bitbucket.copy",
-        "title": "Copy SPK Bitbucket-URL to clipboard"
+        "command": "spk-tools.bitbucket-copy",
+        "title": "SPK: Copy Bitbucket-URL to clipboard"
+      },
+      {
+        "command": "spk-tools.fiskeoye-open",
+        "title": "SPK: Open selection in Fiskeoye"
       }
     ]
   },
