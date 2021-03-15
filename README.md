@@ -11,8 +11,9 @@ Useful for sharing reference to code with others.
 
 The following commands will be available in the command palette (CTRL-SHIFT-p):
 
-* "Copy SPK Bitbucket-URL to clipboard"
-* "Open current line in SPK Bitbucket"
+* SPK: Copy Bitbucket-URL to clipboard
+* SPK: Open current line in Bitbucket
+* SPK: Open selection in Fiskeoye
 
 They should be pretty self explanatory.
 
@@ -30,16 +31,16 @@ Nothing special. Only tested on a newer (2021) version of VSCode.
 
 ### Download/install
 
-`wget http://yum.spk.no/pub/install/vscode/extensions/spk-bitbucket-open-0.0.2.vsix`
+`wget http://yum.spk.no/pub/install/vscode/extensions/spk-tools-0.1.0.vsix`
 
 Installing, either after downloading or building locally:
-`code --install-extension ./spk-bitbucket-open-0.0.2.vsix`
+`code --install-extension ./spk-tools-0.1.0.vsix`
 
 ## Development
 
 `npm install -g yo generator-code` for boilerplate (Maybe not needed after initial commit? Is `npm install` sufficient?)
 
-`npm install -g vcse` for packaging extension
+`npm install -g vsce` for packaging extension
 
 "Run extension" under debugging for starting another VScode window were you can run it, see the log etc.
 
