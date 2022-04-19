@@ -30,18 +30,9 @@ function activate(context) {
 		vscode.env.openExternal(vscode.Uri.parse('http://fiskeoye.spk.no/index.php?searchstring=' + text));
 	});
 
-	let openHound = vscode.commands.registerCommand('spk-tools.hound-open', function () {
-		let editor = vscode.window.activeTextEditor;
-		let selection = editor.selection;
-		console.debug(selection);
-		let text = editor.document.getText(selection);
-		vscode.env.openExternal(vscode.Uri.parse('http://hound.spk.no/?q=' + text));
-	});
-
 	context.subscriptions.push(openBitbucketUrl);
 	context.subscriptions.push(copyBitbucketUrl);
 	context.subscriptions.push(openFiskeoye);
-	context.subscriptions.push(openHound);
 }
 
 // This method is called when the extension is deactivated

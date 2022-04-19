@@ -3,7 +3,7 @@
   "displayName": "spk-tools",
   "description": "VSCode extension med diverse SPK-spesifikke funksjoner",
   "publisher": "ogk",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "repository": {
     "type": "git",
     "url": "http://git.spk.no/scm/~ogk/vscode-extension-spk-tools.git"
@@ -17,8 +17,7 @@
   "activationEvents": [
     "onCommand:spk-tools.bitbucket-open",
     "onCommand:spk-tools.bitbucket-copy",
-    "onCommand:spk-tools.fiskeoye-open",
-    "onCommand:spk-tools.hound-open"
+    "onCommand:spk-tools.fiskeoye-open"
   ],
   "main": "./extension.js",
   "contributes": {
@@ -34,10 +33,6 @@
       {
         "command": "spk-tools.fiskeoye-open",
         "title": "SPK: Open selection in Fiskeoye"
-      },
-      {
-        "command": "spk-tools.hound-open",
-        "title": "SPK: Open selection in Hound"
       }
     ]
   },
